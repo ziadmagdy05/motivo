@@ -1,0 +1,474 @@
+﻿services:
+  - type: web
+    name: motivo-240459-auth-service
+    runtime: node
+    plan: free
+    rootDir: auth-service
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+  - type: web
+    name: motivo-240459-vehicles-service
+    runtime: node
+    plan: free
+    rootDir: vehicles-service
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: motivo-240459-auth-service
+          envVarKey: JWT_SECRET
+      - key: INTERNAL_API_KEY
+        generateValue: true
+  - type: web
+    name: motivo-240459-reservations-service
+    runtime: node
+    plan: free
+    rootDir: reservations-service
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: motivo-240459-auth-service
+          envVarKey: JWT_SECRET
+      - key: VEHICLES_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-vehicles-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: INTERNAL_API_KEY
+        fromService:
+          type: web
+          name: motivo-240459-vehicles-service
+          envVarKey: INTERNAL_API_KEY
+  - type: web
+    name: motivo-240459-branches-service
+    runtime: node
+    plan: free
+    rootDir: branches-service
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: motivo-240459-auth-service
+          envVarKey: JWT_SECRET
+  - type: web
+    name: motivo-240459-maintenance-service
+    runtime: node
+    plan: free
+    rootDir: maintenance-service
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: motivo-240459-auth-service
+          envVarKey: JWT_SECRET
+      - key: VEHICLES_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-vehicles-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: BRANCHES_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-branches-service
+          envVarKey: RENDER_EXTERNAL_URL
+  - type: web
+    name: motivo-240459-customers-service
+    runtime: node
+    plan: free
+    rootDir: customers-service
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: motivo-240459-auth-service
+          envVarKey: JWT_SECRET
+      - key: RESERVATIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-reservations-service
+          envVarKey: RENDER_EXTERNAL_URL
+  - type: web
+    name: motivo-240459-licenses-service
+    runtime: node
+    plan: free
+    rootDir: licenses-service
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: motivo-240459-auth-service
+          envVarKey: JWT_SECRET
+      - key: CUSTOMERS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-customers-service
+          envVarKey: RENDER_EXTERNAL_URL
+  - type: web
+    name: motivo-240459-payments-service
+    runtime: node
+    plan: free
+    rootDir: payments-service
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: motivo-240459-auth-service
+          envVarKey: JWT_SECRET
+      - key: RESERVATIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-reservations-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: INVOICES_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-invoices-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: WEBHOOK_SECRET
+        fromService:
+          type: web
+          name: motivo-240459-invoices-service
+          envVarKey: WEBHOOK_SECRET
+  - type: web
+    name: motivo-240459-invoices-service
+    runtime: node
+    plan: free
+    rootDir: invoices-service
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: motivo-240459-auth-service
+          envVarKey: JWT_SECRET
+      - key: WEBHOOK_SECRET
+        generateValue: true
+  - type: web
+    name: motivo-240459-rental-contracts-service
+    runtime: node
+    plan: free
+    rootDir: rental-contracts-service
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: motivo-240459-auth-service
+          envVarKey: JWT_SECRET
+      - key: RESERVATIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-reservations-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PAYMENTS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-payments-service
+          envVarKey: RENDER_EXTERNAL_URL
+  - type: web
+    name: motivo-240459-inspections-service
+    runtime: node
+    plan: free
+    rootDir: inspections-service
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: motivo-240459-auth-service
+          envVarKey: JWT_SECRET
+      - key: RENTAL_CONTRACTS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-rental-contracts-service
+          envVarKey: RENDER_EXTERNAL_URL
+  - type: web
+    name: motivo-240459-support-tickets-service
+    runtime: node
+    plan: free
+    rootDir: support-tickets-service
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: motivo-240459-auth-service
+          envVarKey: JWT_SECRET
+      - key: RESERVATIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-reservations-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: NOTIFICATIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-notifications-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: NOTIFICATION_API_KEY
+        fromService:
+          type: web
+          name: motivo-240459-notifications-service
+          envVarKey: NOTIFICATION_API_KEY
+      - key: FRONTEND_ORIGIN
+        value: https://motivo-240459-frontend.onrender.com
+  - type: web
+    name: motivo-240459-notifications-service
+    runtime: node
+    plan: free
+    rootDir: notifications-service
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: motivo-240459-auth-service
+          envVarKey: JWT_SECRET
+      - key: NOTIFICATION_API_KEY
+        generateValue: true
+  - type: web
+    name: motivo-240459-reviews-service
+    runtime: node
+    plan: free
+    rootDir: reviews-service
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: motivo-240459-auth-service
+          envVarKey: JWT_SECRET
+      - key: RESERVATIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-reservations-service
+          envVarKey: RENDER_EXTERNAL_URL
+  - type: web
+    name: motivo-240459-analytics-service
+    runtime: node
+    plan: free
+    rootDir: analytics-service
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        fromService:
+          type: web
+          name: motivo-240459-auth-service
+          envVarKey: JWT_SECRET
+      - key: VEHICLES_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-vehicles-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: RESERVATIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-reservations-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PAYMENTS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-payments-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: REVIEWS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-reviews-service
+          envVarKey: RENDER_EXTERNAL_URL
+  - type: web
+    name: motivo-240459-gateway
+    runtime: node
+    plan: free
+    rootDir: api-gateway
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: FRONTEND_URL
+        value: https://motivo-240459-frontend.onrender.com
+      - key: AUTH_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-auth-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: VEHICLES_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-vehicles-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: RESERVATIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-reservations-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: BRANCHES_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-branches-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: MAINTENANCE_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-maintenance-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: CUSTOMERS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-customers-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: LICENSES_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-licenses-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PAYMENTS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-payments-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: INVOICES_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-invoices-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: RENTAL_CONTRACTS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-rental-contracts-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: INSPECTIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-inspections-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: SUPPORT_TICKETS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-support-tickets-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: NOTIFICATIONS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-notifications-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: REVIEWS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-reviews-service
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: ANALYTICS_SERVICE_URL
+        fromService:
+          type: web
+          name: motivo-240459-analytics-service
+          envVarKey: RENDER_EXTERNAL_URL
+  - type: web
+    name: motivo-240459-frontend
+    runtime: node
+    plan: free
+    rootDir: frontend
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start
+    envVars:
+      - key: NODE_VERSION
+        value: 24.15.0
+      - key: API_URL
+        fromService:
+          type: web
+          name: motivo-240459-gateway
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: NEXT_PUBLIC_GATEWAY_URL
+        fromService:
+          type: web
+          name: motivo-240459-gateway
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: NEXT_PUBLIC_SUPPORT_SOCKET_URL
+        fromService:
+          type: web
+          name: motivo-240459-support-tickets-service
+          envVarKey: RENDER_EXTERNAL_URL

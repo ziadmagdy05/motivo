@@ -1,0 +1,487 @@
+﻿/* MOTIVO — FINAL NAVIGATION */
+
+.motivo-logo {
+  color: #f7f5f1;
+  font-size: 34px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -2px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.motivo-logo span {
+  color: #b5a080;
+}
+
+.motivo-nav {
+  position: relative;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 17px 6%;
+  min-height: 85px;
+  background: #101010;
+  color: #f7f5f1;
+  border-bottom: 1px solid #242424;
+}
+
+.motivo-nav-links,
+.motivo-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.motivo-nav-links a,
+.motivo-nav-actions a {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+.motivo-nav-links a:hover,
+.motivo-nav-links a.active,
+.motivo-signin:hover {
+  color: #b5a080;
+}
+
+.motivo-gold-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #b5a080;
+  color: #141414;
+  padding: 20px 27px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  transition: background .25s ease;
+}
+
+.motivo-gold-button:hover {
+  background: #dbccb4;
+}
+
+.motivo-account-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.motivo-logout,
+.motivo-menu-button,
+.motivo-admin-toggle {
+  background: transparent;
+  border: 0;
+  color: #b5a080;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 8px;
+}
+
+.motivo-mobile-account,
+.motivo-mobile-actions {
+  display: none;
+}
+
+.motivo-nav-error {
+  position: absolute;
+  top: 100%;
+  right: 5%;
+  padding: 12px;
+  color: #f1c2b8;
+  background: #402924;
+  font-size: 10px;
+}
+
+/* ADMIN WORKSPACE */
+
+.motivo-admin-shell {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr);
+  min-height: 100vh;
+  background: #ebe8df;
+  color: #191919;
+}
+
+.motivo-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  background: #111111;
+  color: #f5f2eb;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #303030;
+  overflow: hidden;
+}
+
+.motivo-sidebar-brand {
+  padding: 28px 24px;
+  border-bottom: 1px solid #282828;
+}
+
+.motivo-sidebar-navigation {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #49443c transparent;
+}
+
+.motivo-sidebar-navigation section {
+  margin: 16px 0;
+}
+
+.motivo-sidebar-navigation h3 {
+  color: #81796b;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  padding: 10px 22px;
+}
+
+.motivo-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 15px 20px;
+  color: #d0ccc5;
+  border-left: 3px solid transparent;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .55px;
+  transition: background .2s, color .2s;
+}
+
+.motivo-sidebar-link svg {
+  flex-shrink: 0;
+  color: #a18f73;
+}
+
+.motivo-sidebar-link:hover {
+  background: #222;
+  color: #fff;
+}
+
+.motivo-sidebar-link.active {
+  background: #2c261e;
+  color: #d8c7ac;
+  border-left-color: #b5a080;
+}
+
+.motivo-sidebar-bottom {
+  border-top: 1px solid #303030;
+  padding: 16px;
+}
+
+.motivo-sidebar-bottom a,
+.motivo-sidebar-bottom button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  font-size: 10px;
+  color: #b5a080;
+  font-weight: 700;
+  background: transparent;
+  cursor: pointer;
+}
+
+.motivo-sidebar-bottom p {
+  color: #e7b1a6;
+  padding: 10px;
+  font-size: 10px;
+}
+
+.motivo-admin-main {
+  min-width: 0;
+}
+
+.motivo-admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 26px;
+  min-height: 75px;
+  border-bottom: 1px solid #d6d0c4;
+  background: #f4f1e9;
+}
+
+.motivo-admin-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.motivo-admin-breadcrumb > span {
+  color: #847d70;
+}
+
+.motivo-admin-breadcrumb strong {
+  font-size: 11px;
+  color: #171717;
+}
+
+.motivo-admin-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.motivo-user-avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: #191919;
+  color: #b5a080;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.motivo-user-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-transform: uppercase;
+  max-width: 150px;
+}
+
+.motivo-user-details strong {
+  font-size: 11px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.motivo-user-details span {
+  font-size: 8px;
+  color: #948875;
+  letter-spacing: 1px;
+}
+
+.motivo-admin-content {
+  min-width: 0;
+  overflow-x: clip;
+}
+
+.motivo-admin-content .ops-page,
+.motivo-admin-content .eng-page,
+.motivo-admin-content .support-page {
+  padding-left: 3%;
+  padding-right: 3%;
+}
+
+.motivo-admin-content .ops-heading h1,
+.motivo-admin-content .eng-heading h1,
+.motivo-admin-content .support-header h1 {
+  font-size: clamp(32px, 4vw, 64px);
+}
+
+.motivo-admin-content .admin-heading h1 {
+  font-size: clamp(42px, 5vw, 80px);
+}
+
+.motivo-admin-toggle,
+.motivo-sidebar-overlay {
+  display: none;
+}
+
+.motivo-access {
+  background: #111111;
+  color: #f5f2eb;
+  min-height: 100vh;
+  padding: 50px 6%;
+}
+
+.motivo-access h1 {
+  font-size: clamp(32px, 5vw, 65px);
+  margin: 60px 0 30px;
+  font-weight: 800;
+}
+
+body:has(.motivo-admin-shell) > .footer {
+  display: none;
+}
+
+/* PREMIUM VEHICLE INTERACTIONS */
+
+:is(.vehicle-card, .fleet-card, .catalog-card) {
+  transform-style: preserve-3d;
+  transition: transform .4s cubic-bezier(.2,.7,.3,1),
+              box-shadow .4s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :is(.vehicle-card, .fleet-card, .catalog-card):hover {
+    transform: perspective(1100px)
+               translateY(-5px)
+               rotateX(2deg)
+               rotateY(-1deg);
+    box-shadow: 0 18px 35px rgba(0,0,0,.10);
+  }
+}
+
+:is(.vehicle-card, .fleet-card, .catalog-card) img {
+  transition: object-position .4s ease, transform .5s ease;
+}
+
+/* CUPRA PHOTO ALIGNMENT */
+
+img[src*="cupra" i] {
+  object-position: 68% center !important;
+}
+
+/* RESPONSIVE NAVIGATION */
+
+@media (max-width: 1200px) {
+  .motivo-nav {
+    padding: 17px 4%;
+  }
+
+  .motivo-nav-links,
+  .motivo-nav-actions {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .motivo-nav-actions {
+    display: none;
+  }
+
+  .motivo-mobile-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .motivo-nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #141414;
+    padding: 26px 5%;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #b5a080;
+    align-items: stretch;
+  }
+
+  .motivo-nav-links.open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .motivo-nav-links a {
+    padding: 14px 0;
+  }
+
+  .motivo-mobile-account {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #333;
+  }
+
+  .motivo-mobile-account button {
+    padding: 15px 0;
+    background: transparent;
+    color: #b5a080;
+    text-align: left;
+    font-weight: 700;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .motivo-admin-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .motivo-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 265px;
+    z-index: 120;
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+  }
+
+  .motivo-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .motivo-sidebar-overlay {
+    display: block;
+    background: rgba(0,0,0,.55);
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .motivo-admin-toggle {
+    display: grid;
+    color: #171717;
+  }
+}
+
+@media (max-width: 600px) {
+  .motivo-nav {
+    min-height: 70px;
+  }
+
+  .motivo-logo {
+    font-size: 29px;
+  }
+
+  .motivo-admin-topbar {
+    padding: 12px;
+  }
+
+  .motivo-admin-breadcrumb > span,
+  .motivo-user-details {
+    display: none;
+  }
+
+  .motivo-admin-content .ops-page,
+  .motivo-admin-content .eng-page,
+  .motivo-admin-content .support-page {
+    padding-left: 4%;
+    padding-right: 4%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motivo-sidebar,
+  .motivo-nav *,
+  .motivo-admin-shell *,
+  :is(.vehicle-card, .fleet-card, .catalog-card) {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  :is(.vehicle-card, .fleet-card, .catalog-card):hover {
+    transform: none !important;
+  }
+}

@@ -1,0 +1,17 @@
+.resources-main { background: #ece9e0; color: #171717; min-height: 80vh; text-transform: uppercase; }
+.resources-hero { background: #121212; color: #f9f6ee; padding: clamp(45px,7vw,105px) 7%; }
+.resources-back { display: inline-block; font-size: 12px; letter-spacing: .2em; color: #c7b498; }
+.resources-hero h1 { margin: 25px 0 18px; font-size: clamp(36px,6vw,84px); line-height: .98; font-weight: 800; letter-spacing: -.06em; }
+.resources-hero p { max-width: 760px; font-size: 13px; letter-spacing: .08em; line-height: 1.8; color: #c8c4bb; }
+.resources-content { padding: 45px 7% 80px; }
+.resources-tabs { display:flex; gap: 25px; flex-wrap:wrap; padding: 20px 7%; border-bottom:1px solid #c9c3b7; font-size:12px; font-weight:700; letter-spacing:.06em; }
+.resources-tabs a:hover,.resources-actions a:hover,.resources-note a:hover { color: #806849; text-decoration: underline; }
+.resources-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); gap:20px; }
+.resources-card { padding:28px; background:#f7f5f0; border:1px solid #d1ccbf; }
+.resources-card h2 { font-size:19px; font-weight:800; letter-spacing:-.035em; margin:0 0 16px; }
+.resources-card p { font-size:12px; line-height:1.85; letter-spacing:.035em; margin:8px 0; overflow-wrap:anywhere; }
+.resources-value { display:block; font-size:clamp(23px,3vw,40px); color:#25211b; font-weight:800; }
+.resources-note { margin-bottom:20px; color:#6a604e; font-size:11px; letter-spacing:.06em; overflow-wrap:anywhere; }
+.resources-note a { margin-left:12px; font-weight:700; }
+.resources-actions { display:grid; gap:10px; font-size:12px; font-weight:700; letter-spacing:.045em; }
+.resources-stat { display:flex; justify-content:space-between; padding:12px 0; border-top:1px solid #d1ccbf; font-size:12px; }
